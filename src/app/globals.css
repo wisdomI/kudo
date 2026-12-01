@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: #fafafc;
+  --surface: #ffffff;
+  --elevated: #ffffff;
+  --foreground: #171923;
+  --muted: #4e5568;
+  --border: #e7e9ef;
+  --accent: #2684ff;
+  --accent-hover: #1a74ef;
+  --accent-text: #0f5ec4;
+  --accent-foreground: #071018;
+  --danger: #9f1239;
+  --nav-height: 4rem;
+  --shadow-soft: 0 24px 60px -36px rgba(23, 25, 35, 0.45);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #101116;
+  --surface: #191b23;
+  --elevated: #20232d;
+  --foreground: #f5f6fa;
+  --muted: #b0b6c4;
+  --border: #303440;
+  --accent: #2684ff;
+  --accent-hover: #4b97ff;
+  --accent-text: #8ebcff;
+  --accent-foreground: #071018;
+  --danger: #fecdd3;
+  --shadow-soft: 0 24px 60px -32px rgba(0, 0, 0, 0.65);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), var(--font-geist), ui-sans-serif, sans-serif;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(
+      ellipse 42% 36% at 88% 12%,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 26% 22% at 0% 100%,
+      color-mix(in srgb, var(--accent) 7%, transparent),
+      transparent 72%
+    );
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@keyframes cta-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+}
+
+.cta-attention {
+  animation: cta-breathe 3.8s ease-in-out infinite;
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes page-in {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.word-in {
+  display: inline-block;
+  animation: word-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.float-y {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+.page-in {
+  animation: page-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-in {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .btn {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .lift {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+
+  html.theme-animating,
+  html.theme-animating body {
+    transition:
+      background-color 220ms ease,
+      color 220ms ease,
+      border-color 220ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cta-attention {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

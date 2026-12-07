@@ -20,7 +20,7 @@ export default function WorkPage() {
         lede="KUDO is new, and we will not pretend otherwise. These studies show the kind of site we make for a bakery, a practice, and a school. They are not launched websites and they are not client results."
         crumbs={[{ name: "Our work", path: "/work" }]}
       />
-      <div className="space-y-20">
+      <div className="grid gap-4 md:grid-cols-3">
         {projects.map((project, index) => (
           <ProjectCard key={project.slug} project={project} index={index} />
         ))}

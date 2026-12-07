@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useId, useState } from "react";
 
 import { faqs } from "@/data/faqs";
@@ -28,13 +28,13 @@ export function FAQAccordion() {
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(open ? null : index)}
               >
-                <span className="font-display text-lg tracking-[-0.03em] sm:text-xl">
+                <span className="text-base text-foreground sm:text-lg">
                   {faq.question}
                 </span>
-                <ChevronDown
+                <Plus
                   className={cn(
-                    "size-5 shrink-0 text-muted transition-transform duration-200",
-                    open && "rotate-180",
+                    "size-4 shrink-0 text-muted transition-transform duration-200",
+                    open && "rotate-45",
                   )}
                   aria-hidden="true"
                 />

@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -18,7 +18,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [menuPath, setMenuPath] = useState(pathname);
   const contactHref = pathname === "/" ? "#contact" : "/#contact";
-  const solid = scrolled || open || pathname !== "/";
+  const links = navigation.filter((item) => item.href !== "/");
 
   if (menuPath !== pathname) {
     setMenuPath(pathname);
@@ -35,23 +35,21 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 h-16 border-b transition-colors duration-300",
-        solid
-          ? "border-border bg-background"
-          : "border-transparent bg-transparent",
+        "fixed inset-x-0 top-0 z-50 h-16 border-b border-border bg-background/90 backdrop-blur-md",
+        scrolled && "bg-background",
       )}
     >
-      <div className="mx-auto flex h-full w-full max-w-[1180px] items-center gap-4 px-5 sm:px-8">
+      <div className="relative mx-auto flex h-full w-full max-w-[1180px] items-center px-5 sm:px-8">
         <Link href="/" aria-label="KUDO, home" className="shrink-0">
           <Logo alt="" priority />
         </Link>
 
-        <nav className="ml-auto hidden items-center gap-7 lg:flex" aria-label="Primary">
-          {navigation.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+        <nav
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 lg:flex"
+          aria-label="Primary"
+        >
+          {links.map((item) => {
+            const active = pathname.startsWith(item.href);
 
             return (
               <Link
@@ -69,14 +67,17 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-4">
+        <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
           <div className="hidden sm:block">
-            <Button href={contactHref}>Get a website</Button>
+            <Button href={contactHref}>
+              Get a website
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Button>
           </div>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-md border border-border bg-surface lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-surface lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-navigation"
             onClick={() => setOpen((value) => !value)}

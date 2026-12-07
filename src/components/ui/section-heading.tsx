@@ -12,10 +12,11 @@ export function SectionHeading({
   return (
     <ScrollReveal>
       <div className="max-w-2xl">
-        <p className="text-xs font-medium tracking-[0.18em] text-muted uppercase">
+        <p className="flex items-center gap-2 text-sm text-accent-text">
+          <span aria-hidden="true">✳</span>
           {index}
         </p>
-        <h2 className="mt-3 font-display text-4xl leading-[1.02] font-medium tracking-[-0.045em] text-foreground sm:text-5xl">
+        <h2 className="mt-4 font-display text-4xl leading-[1.02] font-normal tracking-[-0.045em] text-balance text-foreground sm:text-5xl">
           {title}
         </h2>
         {lede ? (

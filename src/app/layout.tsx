@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Space_Grotesk } from "next/font/google";
+import { DM_Sans, Lora } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/navigation/navbar";
@@ -9,15 +9,16 @@ import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
 
-const geist = Geist({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-dm",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const lora = Lora({
   subsets: ["latin"],
-  variable: "--font-space",
+  style: ["normal", "italic"],
+  variable: "--font-lora",
   display: "swap",
 });
 
@@ -65,13 +66,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en-NG"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${geist.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${lora.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <ThemeProvider>
           <a
             href="#content"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-foreground"
+            className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-xl focus:bg-band focus:px-3 focus:py-2 focus:text-on-band"
           >
             Skip to content
           </a>

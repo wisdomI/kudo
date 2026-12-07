@@ -24,16 +24,18 @@ export function AboutSection() {
     <section id="about" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
       <Container>
         <ScrollReveal>
-          <p className="text-xs font-medium tracking-[0.18em] text-muted uppercase">
-            06 — About KUDO
+          <p className="flex items-center gap-2 text-sm text-accent-text">
+            <span aria-hidden="true">✳</span>
+            About the studio
           </p>
-          <h2 className="mt-3 max-w-3xl font-display text-4xl leading-[1.02] font-medium tracking-[-0.045em] sm:text-5xl">
-            We like good ideas. We love seeing them online.
+          <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.02] font-normal tracking-[-0.045em] sm:text-5xl">
+            We like good ideas. We love seeing them{" "}
+            <em className="font-serif font-normal text-accent-text italic">online.</em>
           </h2>
         </ScrollReveal>
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <figure>
-            <div className="rounded-lg bg-[#F4F5F8] px-6 py-8">
+            <div className="rounded-[1.75rem] bg-wash px-6 py-8">
               <Illustration image={aboutIllustration} className="max-h-80" />
             </div>
             <figcaption className="mt-3 text-xs leading-relaxed text-muted">

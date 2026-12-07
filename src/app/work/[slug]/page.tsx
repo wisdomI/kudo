@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </p>
 
       <figure className="mt-12">
-        <div className="flex items-center justify-center rounded-lg bg-[#F4F5F8] px-6 py-10">
+        <div className="flex items-center justify-center rounded-[1.75rem] bg-wash px-6 py-10">
           <Illustration image={project.image} priority className="max-h-[28rem]" />
         </div>
         <figcaption className="mt-3 text-sm text-muted">

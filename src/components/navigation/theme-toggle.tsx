@@ -18,7 +18,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="inline-flex size-11 items-center justify-center rounded-md border border-border bg-surface text-foreground"
+      className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-surface text-foreground"
       aria-label="Switch colour theme"
     >
       <span className="relative size-[18px]">

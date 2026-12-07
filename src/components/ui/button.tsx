@@ -3,15 +3,15 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export function buttonStyles(
-  variant: "primary" | "secondary" = "primary",
+  variant: "primary" | "secondary" | "inverse" = "primary",
   className?: string,
 ) {
   return cn(
-    "btn inline-flex h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-60",
-    variant === "primary" &&
-      "bg-accent text-accent-foreground hover:bg-accent-hover",
+    "btn inline-flex h-12 items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-60",
+    variant === "primary" && "bg-band text-on-band hover:bg-band/90",
     variant === "secondary" &&
       "border border-border bg-surface text-foreground hover:bg-elevated",
+    variant === "inverse" && "bg-on-band text-band hover:bg-on-band/90",
     className,
   );
 }
@@ -19,7 +19,7 @@ export function buttonStyles(
 type ButtonProps = {
   children: React.ReactNode;
   href?: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "inverse";
   className?: string;
   external?: boolean;
   attention?: boolean;

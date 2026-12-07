@@ -43,7 +43,7 @@ export default function ServicesPage() {
               <h2 className="mt-3 font-display text-3xl tracking-[-0.045em] sm:text-4xl">
                 {service.title}
               </h2>
-              <div className="mt-6 rounded-lg bg-[#F4F5F8] px-4 py-6">
+              <div className="mt-6 rounded-[1.75rem] bg-wash px-4 py-6">
                 <Illustration image={illustration} className="max-h-64" />
               </div>
             </div>

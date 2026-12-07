@@ -42,7 +42,7 @@ export default function AboutPage() {
         crumbs={[{ name: "About", path: "/about" }]}
       />
       <figure className="mb-12">
-        <div className="rounded-lg bg-[#F4F5F8] px-6 py-10">
+        <div className="rounded-[1.75rem] bg-wash px-6 py-10">
           <Illustration image={aboutIllustration} priority className="max-h-96" />
         </div>
         <figcaption className="mt-2 text-xs leading-relaxed text-muted">

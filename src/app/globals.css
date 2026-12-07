@@ -4,41 +4,48 @@
 
 :root {
   color-scheme: light;
-  --background: #fafafc;
-  --surface: #ffffff;
-  --elevated: #ffffff;
-  --foreground: #171923;
-  --muted: #4e5568;
-  --border: #e7e9ef;
+  --background: #f8f7f3;
+  --surface: #fffefa;
+  --elevated: #f3f0e8;
+  --wash: #e7eef6;
+  --foreground: #1c2430;
+  --muted: #5e6874;
+  --border: #e2e0d6;
   --accent: #2684ff;
   --accent-hover: #1a74ef;
   --accent-text: #0f5ec4;
   --accent-foreground: #071018;
+  --band: #12325c;
+  --on-band: #f7f4ee;
   --danger: #9f1239;
-  --nav-height: 4rem;
-  --shadow-soft: 0 24px 60px -36px rgba(23, 25, 35, 0.45);
+  --nav-height: 4.5rem;
+  --shadow-soft: 0 24px 60px -36px rgba(28, 36, 48, 0.28);
 }
 
 .dark {
   color-scheme: dark;
-  --background: #101116;
-  --surface: #191b23;
-  --elevated: #20232d;
-  --foreground: #f5f6fa;
-  --muted: #b0b6c4;
-  --border: #303440;
+  --background: #12161c;
+  --surface: #1a2028;
+  --elevated: #222a34;
+  --wash: #1b2733;
+  --foreground: #f4f1ea;
+  --muted: #b4b8c0;
+  --border: #2c3540;
   --accent: #2684ff;
   --accent-hover: #4b97ff;
   --accent-text: #8ebcff;
   --accent-foreground: #071018;
+  --band: #1d4e8f;
+  --on-band: #f7f4ee;
   --danger: #fecdd3;
-  --shadow-soft: 0 24px 60px -32px rgba(0, 0, 0, 0.65);
+  --shadow-soft: 0 24px 60px -32px rgba(0, 0, 0, 0.55);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-elevated: var(--elevated);
+  --color-wash: var(--wash);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
@@ -46,9 +53,12 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-text: var(--accent-text);
   --color-accent-foreground: var(--accent-foreground);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space), var(--font-geist), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-dm), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-dm), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -72,18 +82,27 @@ body {
   outline-offset: 3px;
 }
 
-.hero-atmosphere {
+.rings {
   background:
     radial-gradient(
-      ellipse 42% 36% at 88% 12%,
-      color-mix(in srgb, var(--accent) 16%, transparent),
-      transparent 70%
+      circle at center,
+      transparent 0 72px,
+      color-mix(in srgb, var(--band) 22%, transparent) 73px 74px,
+      transparent 75px
     ),
     radial-gradient(
-      ellipse 26% 22% at 0% 100%,
-      color-mix(in srgb, var(--accent) 7%, transparent),
-      transparent 72%
-    );
+      circle at center,
+      transparent 0 128px,
+      color-mix(in srgb, var(--band) 16%, transparent) 129px 130px,
+      transparent 131px
+    ),
+    radial-gradient(
+      circle at center,
+      transparent 0 188px,
+      color-mix(in srgb, var(--band) 12%, transparent) 189px 190px,
+      transparent 191px
+    ),
+    var(--wash);
 }
 
 .shadow-soft {
@@ -193,6 +212,48 @@ body {
       background-color 220ms ease,
       color 220ms ease,
       border-color 220ms ease;
+  }
+}
+
+/* Hairline waves behind the hero wordmark. */
+.hero-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--foreground) 70%, var(--accent));
+}
+
+.hero-silk {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  opacity: 0.4;
+}
+
+.dark .hero-silk {
+  opacity: 0.55;
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-silk-a {
+    animation: hero-drift 32s linear infinite;
+  }
+
+  .hero-silk-b {
+    animation: hero-drift 44s linear infinite reverse;
   }
 }
 

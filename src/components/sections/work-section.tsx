@@ -21,7 +21,7 @@ export function WorkSection() {
             All concepts
           </Link>
         </div>
-        <div className="mt-14 space-y-16 sm:space-y-24">
+        <div className="mt-12 grid gap-4 md:grid-cols-3">
           {projects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
           ))}

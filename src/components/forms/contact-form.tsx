@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 type Status = { kind: "sent" | "error"; message: string } | null;
 
 const fieldClass =
-  "h-11 w-full rounded-md border border-border bg-surface px-3 text-sm text-foreground outline-none";
+  "h-12 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none";
 
 export function ContactForm() {
   const searchParams = useSearchParams();
@@ -139,7 +139,7 @@ export function ContactForm() {
 
   if (status && status.kind !== "error") {
     return (
-      <div className="rounded-lg border border-border bg-surface p-6 sm:p-8" role="status" aria-live="polite">
+      <div className="rounded-[1.75rem] border border-border bg-surface p-6 sm:p-8" role="status" aria-live="polite">
         <h3
           ref={statusRef}
           tabIndex={-1}
@@ -166,7 +166,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="relative rounded-lg border border-border bg-surface p-6 sm:p-8"
+      className="relative rounded-[1.75rem] border border-border bg-surface p-6 sm:p-8"
       aria-busy={pending}
     >
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">

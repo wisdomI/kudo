@@ -16,12 +16,19 @@ export function PricingCard({
   return (
     <article
       className={cn(
-        "lift flex h-full flex-col rounded-lg border bg-surface p-6 sm:p-8",
-        plan.featured ? "border-foreground/15" : "border-border",
+        "lift flex h-full flex-col rounded-[1.75rem] p-6 sm:p-8",
+        plan.featured
+          ? "bg-band text-on-band"
+          : "border border-border bg-surface",
         className,
       )}
     >
-      <p className="text-xs font-medium tracking-[0.18em] text-muted uppercase">
+      <p
+        className={cn(
+          "text-sm",
+          plan.featured ? "text-on-band/75" : "text-muted",
+        )}
+      >
         {plan.name}
       </p>
       <p
@@ -32,12 +39,27 @@ export function PricingCard({
       >
         {plan.price}
       </p>
-      <p className="mt-2 text-sm text-muted">{plan.priceNote}</p>
-      <p className="mt-5 text-sm leading-relaxed text-muted">{plan.description}</p>
+      <p className={cn("mt-2 text-sm", plan.featured ? "text-on-band/75" : "text-muted")}>
+        {plan.priceNote}
+      </p>
+      <p
+        className={cn(
+          "mt-5 text-sm leading-relaxed",
+          plan.featured ? "text-on-band/80" : "text-muted",
+        )}
+      >
+        {plan.description}
+      </p>
       <ul className="mt-6 space-y-3">
         {plan.items.map((item) => (
           <li key={item} className="flex gap-3 text-sm leading-snug">
-            <Check className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden="true" />
+            <Check
+              className={cn(
+                "mt-0.5 size-4 shrink-0",
+                plan.featured ? "text-on-band" : "text-accent-text",
+              )}
+              aria-hidden="true"
+            />
             <span>{item}</span>
           </li>
         ))}
@@ -45,7 +67,7 @@ export function PricingCard({
       <div className="mt-8">
         <Button
           href={enquiryHref({ type: plan.enquiryType, budget: plan.budget })}
-          variant={plan.featured ? "primary" : "secondary"}
+          variant={plan.featured ? "inverse" : "secondary"}
         >
           {plan.cta}
         </Button>
@@ -62,12 +84,10 @@ export function PricingBoard() {
   return (
     <div>
       <div className="grid gap-4 lg:grid-cols-3">
-        <PricingCard plan={starter} className="lg:col-span-2" />
-        <div className="grid gap-4">
-          {rest.map((plan) => (
-            <PricingCard key={plan.id} plan={plan} />
-          ))}
-        </div>
+        <PricingCard plan={starter} />
+        {rest.map((plan) => (
+          <PricingCard key={plan.id} plan={plan} />
+        ))}
       </div>
 
       <div className="mt-12 grid gap-10 border-t border-border pt-10 lg:grid-cols-2">

@@ -1,11 +1,12 @@
 import type { Plan, Term } from "@/types/content";
+import { siteConfig } from "@/lib/site";
 
 export const plans: Plan[] = [
   {
     id: "starter",
     name: "Starter",
-    price: "₦80,000",
-    priceNote: "Fixed fee for the agreed scope",
+    price: siteConfig.startingPrice,
+    priceNote: "USD or naira, for the agreed scope",
     description:
       "A professional business website for a company that needs a clear presence online, not a custom application.",
     featured: true,
@@ -19,7 +20,7 @@ export const plans: Plan[] = [
       "Deployment assistance",
     ],
     cta: "Start with Starter",
-    budget: "Starter — ₦80,000",
+    budget: `Starter — ${siteConfig.startingPrice}`,
     enquiryType: "Business website",
   },
   {

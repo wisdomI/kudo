@@ -54,6 +54,15 @@ export function Footer() {
             >
               unDraw
             </a>
+            . Hero photographs from{" "}
+            <a
+              href="https://unsplash.com/license"
+              className="underline decoration-border underline-offset-2 hover:text-foreground"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Unsplash
+            </a>
             . Free to use. They are references, not client work.
           </p>
         </div>

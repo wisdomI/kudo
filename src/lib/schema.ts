@@ -36,7 +36,8 @@ export function siteGraph() {
           name: "Nigeria",
         },
         knowsLanguage: "en",
-        priceRange: "₦80,000+",
+        priceRange: "$80 or ₦80,000+",
+        ...(siteConfig.email ? { email: siteConfig.email } : {}),
         ...(siteConfig.whatsappNumber
           ? { telephone: `+${siteConfig.whatsappNumber}` }
           : {}),
@@ -45,8 +46,18 @@ export function siteGraph() {
               "@type": "Offer",
               name: "Starter business website",
               url: absoluteUrl("/pricing"),
-              price: "80000",
-              priceCurrency: "NGN",
+              priceSpecification: [
+                {
+                  "@type": "PriceSpecification",
+                  price: "80",
+                  priceCurrency: "USD",
+                },
+                {
+                  "@type": "PriceSpecification",
+                  price: "80000",
+                  priceCurrency: "NGN",
+                },
+              ],
               description: `${starter.description} Includes ${starter.items.join(", ")}.`,
             }
           : undefined,
@@ -104,8 +115,8 @@ export function projectGraph(project: Project) {
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    name: `${project.name} website concept`,
-    description: `${project.summary} This is a design concept, not a client project.`,
+    name: project.name,
+    description: project.summary,
     url: absoluteUrl(`/work/${project.slug}`),
     image: absoluteUrl(project.image.src),
     genre: project.industry,

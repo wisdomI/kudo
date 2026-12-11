@@ -1,39 +1,11 @@
 import type { Illustration } from "@/types/content";
 
-export const heroIllustration: Illustration = {
-  src: "/images/illustrations/hero.svg",
-  alt: "Illustration of a person arranging a website layout. Not a KUDO client project.",
-  width: 928,
-  height: 702,
-};
-
 export const aboutIllustration: Illustration = {
   src: "/images/illustrations/about.svg",
   alt: "Illustration of people working together. Not the KUDO team.",
   width: 936,
   height: 505,
 };
-
-export const projectIllustrations = {
-  "morning-oven": {
-    src: "/images/illustrations/morning-oven.svg",
-    alt: "Illustration of a chef for the Morning Oven bakery concept. Not a client bakery.",
-    width: 529,
-    height: 823,
-  },
-  "halim-and-grey": {
-    src: "/images/illustrations/halim-and-grey.svg",
-    alt: "Illustration of a business plan for the Halim & Grey concept. Not a client office.",
-    width: 960,
-    height: 654,
-  },
-  "little-harbour": {
-    src: "/images/illustrations/little-harbour.svg",
-    alt: "Illustration of a classroom scene for the Little Harbour school concept. Not a client school.",
-    width: 744,
-    height: 539,
-  },
-} satisfies Record<string, Illustration>;
 
 export const serviceIllustrations = {
   "business-websites": {

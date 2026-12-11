@@ -40,7 +40,7 @@ export default async function OpenGraphImage() {
             Good ideas deserve good websites.
           </div>
           <div style={{ marginTop: 24, fontSize: 28, color: "#B0B6C4" }}>
-            Websites for Nigerian businesses, from NGN 80,000.
+            Websites for Nigerian businesses, from $80 or ₦80,000.
           </div>
         </div>
       </div>

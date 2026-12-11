@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { PricingBoard } from "@/components/ui/pricing-card";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { siteConfig } from "@/lib/site";
 
 export function PricingSection() {
   return (
@@ -11,7 +12,7 @@ export function PricingSection() {
         <SectionHeading
           index="05 — Pricing"
           title="A starter price you can actually use."
-          lede="₦80,000 is the fee for a defined business website. If the work is larger, we quote it. We don’t hide the gaps."
+          lede={`${siteConfig.startingPrice} is the fee for a defined business website. If the work is larger, we quote it. We don’t hide the gaps.`}
         />
         <div className="mt-12">
           <PricingBoard />

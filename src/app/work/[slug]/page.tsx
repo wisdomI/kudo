@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -6,7 +7,6 @@ import { Container } from "@/components/layout/container";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
-import { Illustration } from "@/components/ui/illustration";
 import { getProject, projects } from "@/data/projects";
 import { pageMetadata } from "@/lib/metadata";
 import { projectGraph } from "@/lib/schema";
@@ -31,8 +31,8 @@ export async function generateMetadata({
   }
 
   return pageMetadata({
-    title: `${project.name} website concept`,
-    description: `${project.summary} A KUDO design concept for ${project.industry.toLowerCase()}, not a client project.`,
+    title: project.name,
+    description: `${project.summary} Live site: ${project.preview.url}.`,
     path: `/work/${project.slug}`,
   });
 }
@@ -53,11 +53,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       />
       <JsonLd data={projectGraph(project)} />
       <Link href="/work" className="text-sm text-muted hover:text-foreground">
-        All concepts
+        All work
       </Link>
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className="rounded-md border border-border px-2 py-1 text-[11px] tracking-[0.14em] text-muted uppercase">
-          Concept
+          Live site
         </span>
         <span className="text-sm text-muted">{project.industry}</span>
       </div>
@@ -69,12 +69,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </p>
 
       <figure className="mt-12">
-        <div className="flex items-center justify-center rounded-[1.75rem] bg-wash px-6 py-10">
-          <Illustration image={project.image} priority className="max-h-[28rem]" />
+        <div className="relative aspect-[16/10] overflow-hidden rounded-[1.75rem] bg-band">
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            fill
+            priority
+            sizes="(min-width: 1024px) 1100px, 100vw"
+            className="object-cover object-top"
+          />
         </div>
         <figcaption className="mt-3 text-sm text-muted">
-          {project.preview.headline} {project.preview.sub} An illustration for
-          the concept, not a screenshot of a live website.
+          The homepage of {project.preview.url}. {project.preview.headline}{" "}
+          {project.preview.sub}
         </figcaption>
       </figure>
 
@@ -94,7 +101,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             ))}
           </ul>
           <h2 className="mt-8 font-display text-2xl tracking-[-0.04em]">
-            Services in the study
+            What was built
           </h2>
           <ul className="mt-4 space-y-2">
             {project.services.map((service) => (
@@ -103,27 +110,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </li>
             ))}
           </ul>
-          {project.url ? (
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex text-sm font-medium text-accent-text"
-            >
-              Visit the website
-            </a>
-          ) : null}
         </div>
       </div>
 
       <aside className="mt-12 rounded-lg border border-border bg-surface p-6">
         <p className="text-sm leading-relaxed text-muted">
-          This is a design concept prepared to show the kind of website KUDO
-          makes. It is not a client project, it has no performance claims, and
-          it is not a live website.
+          The picture above is the live homepage. Open the site to see the rest
+          of it.
         </p>
-        <div className="mt-5">
-          <Button href={enquiryHref({ type: "Business website" })}>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {project.url ? (
+            <Button href={project.url} external>
+              Visit the website
+            </Button>
+          ) : null}
+          <Button href={enquiryHref({ type: "Business website" })} variant="secondary">
             Start a project like this
           </Button>
         </div>

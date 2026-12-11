@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
-import { aboutIllustration, heroIllustration, serviceIllustrations } from "@/data/media";
+import { heroSlides } from "@/data/hero-slides";
+import { aboutIllustration, serviceIllustrations } from "@/data/media";
 import { projects } from "@/data/projects";
 import { absoluteUrl } from "@/lib/schema";
 import { siteConfig } from "@/lib/site";
@@ -14,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 1,
-      images: [absoluteUrl(heroIllustration.src)],
+      images: heroSlides.map((slide) => absoluteUrl(slide.src)),
     },
     {
       url: absoluteUrl("/services"),

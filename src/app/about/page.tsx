@@ -28,7 +28,7 @@ const values = [
 export const metadata = pageMetadata({
   title: "About the studio",
   description:
-    "KUDO designs and builds websites for Nigerian businesses that want a professional site and a process they can follow. Starter websites begin at ₦80,000.",
+    "KUDO designs and builds websites for Nigerian businesses that want a professional site and a process they can follow. Starter websites begin at $80 or ₦80,000.",
   path: "/about",
 });
 

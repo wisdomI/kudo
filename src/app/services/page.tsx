@@ -13,7 +13,7 @@ import { enquiryHref } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Website design services in Nigeria",
   description:
-    "Business websites, online shops, landing pages, portfolios, redesigns, and maintenance from KUDO. Each service is described in plain language, with a starter website from ₦80,000.",
+    "Business websites, online shops, landing pages, portfolios, redesigns, and maintenance from KUDO. Each service is described in plain language, with a starter website from $80 or ₦80,000.",
   path: "/services",
 });
 

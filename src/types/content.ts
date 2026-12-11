@@ -32,7 +32,7 @@ export type Project = {
   slug: string;
   name: string;
   industry: string;
-  status: "concept";
+  status: "live" | "concept";
   summary: string;
   description: string;
   approach: string;

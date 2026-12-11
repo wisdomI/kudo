@@ -14,7 +14,7 @@ export const metadata = {
   ...pageMetadata({
     title: "Website design for Nigerian businesses",
     description:
-      "KUDO designs and builds professional websites for businesses, founders, and organisations in Nigeria. Starter websites are ₦80,000, with a written scope, a contact form, and WhatsApp.",
+      "KUDO designs and builds professional websites for businesses, founders, and organisations in Nigeria. Starter websites are $80 or ₦80,000, with a written scope, a contact form, and WhatsApp.",
     path: "/",
   }),
   title: {
@@ -26,9 +26,9 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <WorkSection />
       <ServicesSection />
       <ProcessSection />
-      <WorkSection />
       <PricingSection />
       <AboutSection />
       <TestimonialsSection />

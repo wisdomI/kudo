@@ -4,7 +4,7 @@ export const faqs: Faq[] = [
   {
     question: "How much does a website cost?",
     answer:
-      "A starter business website is ₦80,000. That covers up to five core pages, responsive design, a contact form, WhatsApp, basic on-page SEO, and help getting the site deployed. E-commerce, extra pages, and more complex work are quoted separately. Domain, hosting, and business email are not part of the design fee.",
+      "A starter business website is $80 or ₦80,000. That covers up to five core pages, responsive design, a contact form, WhatsApp, basic on-page SEO, and help getting the site deployed. E-commerce, extra pages, and more complex work are quoted separately. Domain, hosting, and business email are not part of the design fee.",
   },
   {
     question: "How long does it take to build a website?",

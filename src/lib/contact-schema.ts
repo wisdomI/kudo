@@ -11,10 +11,10 @@ export const websiteTypes = [
 ] as const;
 
 export const budgetRanges = [
-  "Starter — ₦80,000",
-  "₦80,000 – ₦200,000",
-  "₦200,000 – ₦500,000",
-  "Above ₦500,000",
+  "Starter — $80 or ₦80,000",
+  "$80–$200 or ₦80,000–₦200,000",
+  "$200–$500 or ₦200,000–₦500,000",
+  "Above $500 or ₦500,000",
   "Help me decide",
 ] as const;
 

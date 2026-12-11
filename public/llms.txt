@@ -4,15 +4,15 @@ KUDO is a digital studio that designs and builds websites for businesses, founde
 
 Good websites shouldn't be out of reach.
 
-- Starter business website: ₦80,000
+- Starter business website: $80 or ₦80,000
 - Included in Starter: up to five core pages, responsive design, contact form, WhatsApp integration, basic on-page SEO, deployment assistance
 - Not included in the starter fee: domain registration, hosting, business email, logo design, copywriting, photography, online payments, extra pages, maintenance, unlimited revisions
 - Larger websites, shops, and specialised work are quoted in writing
-- Portfolio pieces currently published are labelled design concepts, not client projects
+- Selected work links to live websites: Eventhub, Fetuga, Wisdom Iwunwa, NorthWave, and StarrUp
 - KUDO does not publish invented reviews or performance statistics
 
 Pages:
-- / services, process, concepts, pricing, questions, and an enquiry form
+- / services, process, selected work, pricing, questions, and an enquiry form
 - /services
 - /work
 - /pricing

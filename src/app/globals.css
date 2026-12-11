@@ -257,6 +257,46 @@ body {
   }
 }
 
+@keyframes hero-reel-in {
+  from {
+    opacity: 0.25;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: translateY(0);
+  }
+}
+
+.hero-reel-frame {
+  animation: hero-reel-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Sticky card stack for the concept studies, including small screens. */
+.concept-spreads {
+  position: relative;
+}
+
+.concept-spread {
+  background: var(--background);
+  border-top: 1px solid var(--border);
+  padding: 1.35rem 0 2.5rem;
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .concept-spread {
+    position: sticky;
+    top: 4rem;
+    z-index: 1;
+    margin-bottom: 2rem;
+    transform: scale(var(--spread-scale, 1));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

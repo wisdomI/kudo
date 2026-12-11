@@ -1,8 +1,7 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 
+import { HeroReel } from "@/components/sections/hero-reel";
 import { Button } from "@/components/ui/button";
-import { Illustration } from "@/components/ui/illustration";
-import { heroIllustration } from "@/data/media";
 import { siteConfig } from "@/lib/site";
 
 const wavePaths = [
@@ -105,14 +104,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          <figure className="w-full max-w-sm shrink-0">
-            <div className="overflow-hidden rounded-sm bg-wash px-4 py-6">
-              <Illustration image={heroIllustration} priority className="max-h-64" />
-            </div>
-            <figcaption className="mt-2 text-[11px] leading-relaxed text-muted">
-              Illustration of design work. Not a client project.
-            </figcaption>
-          </figure>
+          <HeroReel />
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
@@ -124,7 +116,7 @@ export function HeroSection() {
             {siteConfig.acceptingProjects
               ? "Taking new projects."
               : "Enquiry list open."}{" "}
-            Concepts, until client work can be shared.
+            Selected websites are live and linked below.
           </p>
         </div>
       </div>

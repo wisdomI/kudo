@@ -1,10 +1,10 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { useReveal } from "@/components/animations/scroll-reveal";
-import { Illustration } from "@/components/ui/illustration";
 import type { Project } from "@/types/content";
 import { cn } from "@/lib/utils";
 
@@ -28,19 +28,25 @@ export function ProjectCard({
           plates[index % plates.length],
         )}
       >
-        <div className="flex min-h-56 items-center justify-center px-4 py-6">
-          <Illustration image={project.image} className="max-h-52" />
+        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover object-top"
+          />
         </div>
         <div className="mt-auto rounded-2xl bg-background p-5">
           <p className="text-xs tracking-[0.14em] text-muted uppercase">
-            Concept · {project.industry}
+            Live · {project.industry}
           </p>
           <h3 className="mt-3 font-display text-2xl tracking-[-0.04em]">
             {project.name}
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
           <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-text">
-            View the concept
+            View the project
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </span>
         </div>

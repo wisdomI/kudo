@@ -33,8 +33,12 @@ export function PricingCard({
       </p>
       <p
         className={cn(
-          "mt-5 font-display tracking-[-0.05em]",
-          plan.featured ? "text-5xl sm:text-6xl" : "text-3xl",
+          "mt-5 font-display tracking-[-0.05em] text-balance",
+          plan.price.includes(" or ")
+            ? "text-3xl leading-[1.05] sm:text-4xl"
+            : plan.featured
+              ? "text-5xl sm:text-6xl"
+              : "text-3xl",
         )}
       >
         {plan.price}

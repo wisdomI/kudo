@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 import { HeroReel } from "@/components/sections/hero-reel";
 import { Button } from "@/components/ui/button";
@@ -89,6 +90,17 @@ export function HeroSection() {
               We design and build beautiful, functional websites that help businesses
               look their best, reach more people and get things moving online.
             </p>
+            <Link
+              href="/pricing"
+              className="mt-6 inline-flex max-w-full flex-col rounded-2xl bg-band px-5 py-4 text-on-band"
+            >
+              <span className="text-[11px] tracking-[0.14em] text-on-band/75 uppercase">
+                Starter websites from
+              </span>
+              <span className="mt-1 font-display text-[1.7rem] leading-none tracking-[-0.045em] sm:text-4xl">
+                {siteConfig.startingPrice}
+              </span>
+            </Link>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="#contact">
                 Let’s build your website
@@ -108,10 +120,6 @@ export function HeroSection() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            Professional websites starting at{" "}
-            <span className="text-foreground">{siteConfig.startingPrice}</span>.
-          </p>
           <p>
             {siteConfig.acceptingProjects
               ? "Taking new projects."

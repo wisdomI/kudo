@@ -17,5 +17,6 @@ Pages:
 - /work
 - /pricing
 - /about
+- /enquiry
 
-Contact: the enquiry form on the homepage, delivered through Formspree. WhatsApp is shown only when a business number is configured.
+Contact: the enquiry form at /enquiry, and again at the bottom of the homepage, delivered through Formspree. Email studios.devcraft@gmail.com. WhatsApp +2347042259026.

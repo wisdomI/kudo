@@ -6,4 +6,5 @@ export const navigation: NavItem[] = [
   { label: "Our Work", href: "/work" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
+  { label: "Enquiry", href: "/enquiry" },
 ];

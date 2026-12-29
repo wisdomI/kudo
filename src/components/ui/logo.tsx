@@ -18,6 +18,7 @@ export function Logo({
       width={370}
       height={267}
       priority={priority}
+      loading={priority ? "eager" : "lazy"}
       className={cn("h-10 w-auto sm:h-11", className)}
     />
   );

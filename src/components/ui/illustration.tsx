@@ -19,6 +19,7 @@ export function Illustration({
       width={image.width}
       height={image.height}
       priority={priority}
+      loading={priority ? "eager" : "lazy"}
       className={cn("mx-auto h-auto w-auto max-w-full", className)}
     />
   );

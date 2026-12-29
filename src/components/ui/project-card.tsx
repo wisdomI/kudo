@@ -33,6 +33,7 @@ export function ProjectCard({
             src={project.image.src}
             alt={project.image.alt}
             fill
+            loading="lazy"
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-cover object-top"
           />

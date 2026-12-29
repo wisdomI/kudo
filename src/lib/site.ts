@@ -57,5 +57,5 @@ export function enquiryHref(options?: { type?: string; budget?: string }) {
   if (options?.budget) params.set("budget", options.budget);
 
   const query = params.toString();
-  return `/${query ? `?${query}` : ""}#contact`;
+  return `/enquiry${query ? `?${query}` : ""}`;
 }

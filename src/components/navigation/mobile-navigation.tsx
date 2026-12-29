@@ -19,7 +19,7 @@ export function MobileNavigation({
   const pathname = usePathname();
   const reduce = useReducedMotion();
   const panelRef = useRef<HTMLDivElement>(null);
-  const contactHref = pathname === "/" ? "#contact" : "/#contact";
+  const contactHref = "/enquiry";
 
   useEffect(() => {
     if (!open) return;

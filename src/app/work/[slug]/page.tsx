@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             src={project.image.src}
             alt={project.image.alt}
             fill
-            priority
+            loading="lazy"
             sizes="(min-width: 1024px) 1100px, 100vw"
             className="object-cover object-top"
           />

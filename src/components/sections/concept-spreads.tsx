@@ -83,6 +83,7 @@ export function ConceptSpreads() {
                 src={project.image.src}
                 alt={project.image.alt}
                 fill
+                loading="lazy"
                 sizes="(min-width: 1024px) 680px, 100vw"
                 className="object-cover object-top"
               />

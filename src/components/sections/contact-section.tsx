@@ -6,20 +6,12 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { phoneLabel, siteConfig, whatsappHref } from "@/lib/site";
 
-export function ContactSection() {
+export function ContactDetails() {
   const whatsapp = whatsappHref();
   const phone = phoneLabel();
 
   return (
-    <section id="contact" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
-      <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
-        <div>
-          <SectionHeading
-            index="09 — Contact"
-            title="Tell us about the business."
-            lede="A name, what you do, and the kind of website you have in mind. We’ll reply with a next step, not a brochure."
-          />
-          <dl className="mt-8 space-y-5 text-sm">
+          <dl className="space-y-5 text-sm">
             <div>
               <dt className="text-xs tracking-[0.08em] text-muted uppercase">Email</dt>
               <dd className="mt-1.5">
@@ -56,6 +48,22 @@ export function ContactSection() {
               </div>
             ) : null}
           </dl>
+  );
+}
+
+export function ContactSection() {
+  return (
+    <section id="contact" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
+      <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
+        <div>
+          <SectionHeading
+            index="09 — Contact"
+            title="Tell us about the business."
+            lede="A name, what you do, and the kind of website you have in mind. We’ll reply with a next step, not a brochure."
+          />
+          <div className="mt-8">
+            <ContactDetails />
+          </div>
         </div>
         <Suspense
           fallback={

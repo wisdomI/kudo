@@ -43,7 +43,7 @@ export default function AboutPage() {
       />
       <figure className="mb-12">
         <div className="rounded-[1.75rem] bg-wash px-6 py-10">
-          <Illustration image={aboutIllustration} priority className="max-h-96" />
+          <Illustration image={aboutIllustration} className="max-h-96" />
         </div>
         <figcaption className="mt-2 text-xs leading-relaxed text-muted">
           An illustration of people working together. Not the KUDO team.
@@ -88,7 +88,7 @@ export default function AboutPage() {
         </div>
       </div>
       <div className="mt-14">
-        <Button href="/#contact">Start a project</Button>
+        <Button href="/enquiry">Start a project</Button>
       </div>
     </Container>
   );

@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "KUDO — Website design for Nigerian businesses",
+    name: "KUDO — Website design for businesses",
     short_name: "KUDO",
     description: siteConfig.description,
     start_url: "/",

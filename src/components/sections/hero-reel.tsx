@@ -32,6 +32,7 @@ export function HeroReel() {
             alt={slide.alt}
             fill
             priority={index === 0}
+            loading={index === 0 ? "eager" : "lazy"}
             sizes="(min-width: 1024px) 330px, 100vw"
             className="object-cover"
           />

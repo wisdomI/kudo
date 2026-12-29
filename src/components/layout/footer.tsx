@@ -25,9 +25,6 @@ export function Footer() {
                   {item.label}
                 </Link>
               ))}
-            <Link href="/#contact" className="text-sm text-muted hover:text-foreground">
-              Enquiry
-            </Link>
             {whatsapp ? (
               <a
                 href={whatsapp}

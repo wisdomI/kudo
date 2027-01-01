@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Selected websites",
   description:
-    "Live websites from KUDO: Eventhub, the Fetuga portfolio, Wisdom Iwunwa’s portfolio, the NorthWave shop, and StarrUp.",
+    "Live websites from KUDO: Eventhub, the Fetuga portfolio, Wisdom Iwunwa’s portfolio, the NorthWave shop, StarrUp, and BuildIt.",
   path: "/work",
 });
 

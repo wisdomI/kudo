@@ -178,6 +178,63 @@ export const projects: Project[] = [
       sub: "A growth site with a feed, a membership, mentorship, and a Cloud academy.",
     },
   },
+  {
+    slug: "BuildIt",
+    name: "BuildIt",
+    industry: "Coorporate || Construction",
+    status: "live",
+    summary:
+  "A corporate website for a real estate and construction company offering property development, material supply, building finishing, interior design, and property management.",
+
+description:
+  "BuildIT is a multinational real estate and construction company focused on making property ownership, development, and construction easier. The website showcases its services, company values, completed and ongoing projects, and provides a direct way for clients to request quotes and make enquiries.",
+
+approach:
+  "The homepage introduces BuildIT with a strong brand statement and clear calls to action. Visitors can explore the company's services, learn about its approach and values, view completed and ongoing projects, and request a quote for their projects.",
+
+services: [
+  "Real Estate",
+  "Urban Development",
+  "Material Supply & Purchase",
+  "Building Finishing",
+  "Property Management",
+  "Interior Design",
+],
+
+pages: [
+  "Home",
+  "About",
+  "Services",
+  "Projects",
+  "FAQ",
+  "Contact",
+  "Request a Quote",
+],
+
+url: "https://buildit-gilt.vercel.app/",
+
+palette: {
+  bg: "#FFFFFF",
+  fg: "#1A1A1A",
+  accent: "#1E5BCE",
+  muted: "#6B7280",
+  card: "#F3F6FB",
+},
+
+image: {
+  src: "/images/work/buildit.png",
+  alt: "BuildIT homepage showcasing its Building the Future of Africa headline and real estate and construction services.",
+  width: 1440,
+  height: 900,
+},
+
+preview: {
+  name: "BuildIT",
+  url: "buildit-gilt.vercel.app",
+  headline: "Building the Future of Africa.",
+  sub: "A real estate and construction company providing property development, material supply, building finishing, interior design, and property management.",
+},
+    },
 ];
 
 export function getProject(slug: string) {
